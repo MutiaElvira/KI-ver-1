@@ -1,0 +1,11 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(page|bower_components|plugins|dataTables)/ - [F,L]
+RewriteRule ^(db_perpustakaan\.sql|log\.txt)$ - [F,L]
+ErrorDocument 403 /SIP-main/403.php
+ErrorDocument 404 /SIP-main/404.php
+
+<FilesMatch "^(\.htaccess|db_perpustakaan\.sql|log\.txt)$">
+    Require all denied
+</FilesMatch>
+
